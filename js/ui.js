@@ -9,7 +9,7 @@ function cards(){
   <div class="mini">${r.m2} m² · ${r.extras}<br>Cocina compartida</div>
   <div class="acts"><button class="btn out" data-a="visita" data-id="${r.id}" ${r.disponible?"":"disabled"}>Visita</button><button class="btn" data-a="arriendo" data-id="${r.id}" ${r.disponible?"":"disabled"}>Arrendar</button></div></article>`;}).join("")||"<p style='padding:0 24px'>No hay habitaciones en esta categoría.</p>";
 }
-function abrir(id,t){if(t==="arriendo")return abrirWiz(id);tipo=t;$("mTitle").textContent=t==="visita"?"Agendar visita":"Arrendar habitación";$("mSub").textContent=`${sel.nombre} · ${S.precio(sel.precio)}/mes`;
+function abrir(id,t){if(t==="arriendo")return abrirWiz(id);sel=S.porId(id);tipo=t;$("mTitle").textContent=t==="visita"?"Agendar visita":"Arrendar habitación";$("mSub").textContent=`${sel.nombre} · ${S.precio(sel.precio)}/mes`;
  $("dateRow").style.display=t==="visita"?"flex":"none";$("fDate").min=new Date().toISOString().slice(0,10);$("fErr").textContent="";$("modal").classList.add("open");}
 const cerrar=()=>$("modal").classList.remove("open");
 $("filters").onclick=e=>{const f=e.target.dataset.f;if(f){filtro=f;filtros();cards();}};
@@ -29,6 +29,7 @@ filtros();cards();
 $("burger").onclick=()=>{const m=$("menu"),o=m.classList.toggle("open");$("burger").setAttribute("aria-expanded",o);$("burger").textContent=o?"✕":"☰";};
 $("menu").onclick=e=>{if(e.target.tagName==="A"){$("menu").classList.remove("open");$("burger").textContent="☰";}};
 
+/* ===== Asistente de arriendo (datos → documentos → pago) ===== */
 const W={step:1,room:null,f:{},busy:false};
 const datosW=()=>({nombre:$("wNombre").value,tel:$("wTel").value,correo:$("wCorreo").value,cedula:$("wCedula").value,ingreso:$("wIngreso").value});
 function abrirWiz(id){

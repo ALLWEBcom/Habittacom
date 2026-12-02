@@ -8,6 +8,8 @@ const S={
  msg(r,d,t){const b=t==="visita"?`Hola, quiero agendar una visita para ver la ${r.nombre}.\nFecha: ${d.fecha}\nHora: ${d.hora}`:`Hola, quiero arrendar la ${r.nombre} (${S.precio(r.precio)}/mes).`;return`${b}\nNombre: ${d.nombre}\nTeléfono: ${d.tel}`;},
  enviar(r,d,t){window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(S.msg(r,d,t))}`,"_blank","noopener");}
 };
+
+/* ---- Solicitud de arriendo: documentos y pago ---- */
 Object.assign(S,{
  monto:r=>CONFIG.pago.reserva||r.precio,
  enlacePago:r=>r.enlacePago||CONFIG.pago.enlace,
