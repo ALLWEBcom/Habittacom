@@ -9,7 +9,7 @@ function cards(){
   <div class="mini">${r.m2} m² · ${r.extras}<br>Cocina compartida</div>
   <div class="acts"><button class="btn out" data-a="visita" data-id="${r.id}" ${r.disponible?"":"disabled"}>Visita</button><button class="btn" data-a="arriendo" data-id="${r.id}" ${r.disponible?"":"disabled"}>Arrendar</button></div></article>`;}).join("")||"<p style='padding:0 24px'>No hay habitaciones en esta categoría.</p>";
 }
-function abrir(id,t){sel=S.porId(id);tipo=t;$("mTitle").textContent=t==="visita"?"Agendar visita":"Arrendar habitación";$("mSub").textContent=`${sel.nombre} · ${S.precio(sel.precio)}/mes`;
+function abrir(id,t){if(t==="arriendo")return abrirWiz(id);tipo=t;$("mTitle").textContent=t==="visita"?"Agendar visita":"Arrendar habitación";$("mSub").textContent=`${sel.nombre} · ${S.precio(sel.precio)}/mes`;
  $("dateRow").style.display=t==="visita"?"flex":"none";$("fDate").min=new Date().toISOString().slice(0,10);$("fErr").textContent="";$("modal").classList.add("open");}
 const cerrar=()=>$("modal").classList.remove("open");
 $("filters").onclick=e=>{const f=e.target.dataset.f;if(f){filtro=f;filtros();cards();}};
@@ -28,3 +28,49 @@ filtros();cards();
 /* menú móvil */
 $("burger").onclick=()=>{const m=$("menu"),o=m.classList.toggle("open");$("burger").setAttribute("aria-expanded",o);$("burger").textContent=o?"✕":"☰";};
 $("menu").onclick=e=>{if(e.target.tagName==="A"){$("menu").classList.remove("open");$("burger").textContent="☰";}};
+
+const W={step:1,room:null,f:{},busy:false};
+const datosW=()=>({nombre:$("wNombre").value,tel:$("wTel").value,correo:$("wCorreo").value,cedula:$("wCedula").value,ingreso:$("wIngreso").value});
+function abrirWiz(id){
+ W.room=S.porId(id);W.step=1;W.f={};W.busy=false;
+ document.querySelectorAll("#wiz input[type=file]").forEach(i=>i.value="");
+ document.querySelectorAll("#wiz input[type=checkbox]").forEach(i=>i.checked=false);
+ document.querySelectorAll("#wiz .thumb").forEach(t=>{t.style.backgroundImage="";t.classList.remove("on");});
+ $("wIngreso").min=new Date().toISOString().slice(0,10);
+ $("pTotal").textContent=S.precio(S.monto(W.room));
+ $("pCuentas").innerHTML=CONFIG.pago.cuentas.map(c=>`<li>${c}</li>`).join("");
+ const l=S.enlacePago(W.room),a=$("btnPagar");a.style.display=l?"":"none";if(l)a.href=l;$("noEnlace").style.display=l?"none":"block";
+ wShow();$("wiz").classList.add("open");
+}
+function wShow(){
+ document.querySelectorAll(".wp").forEach(x=>x.classList.toggle("on",+x.dataset.s===W.step));
+ $("wsteps").innerHTML=[1,2,3].map(n=>`<i class="${W.step>=n?"on":""}"></i>`).join("");
+ const T={1:["Tus datos","Para preparar tu arriendo."],2:["Documentos","Verificamos tu identidad antes de entregarte la habitación."],3:["Pago de la reserva","Paga y confirma para enviar tu solicitud."],4:["¡Solicitud enviada!","Te contactaremos pronto."]}[W.step];
+ $("wTitle").textContent=T[0];$("wSub").textContent=W.room.nombre+" · "+T[1];
+ $("wBack").style.display=W.step<4?"":"none";$("wBack").textContent=W.step===1?"Cancelar":"Atrás";
+ $("wNext").textContent=W.step===3?"Enviar solicitud":W.step===4?"Cerrar":"Continuar";
+ $("demoAviso").style.display=CONFIG.solicitud.endpoint?"none":"block";
+ $("demoOk").style.display=CONFIG.solicitud.endpoint?"none":"block";
+ $("wErr").textContent="";
+}
+$("wBack").onclick=()=>{if(W.busy)return;if(W.step===1)$("wiz").classList.remove("open");else{W.step--;wShow();}};
+$("wiz").addEventListener("click",e=>{if(e.target.id==="wiz"&&!W.busy)$("wiz").classList.remove("open");});
+$("wiz").addEventListener("change",async e=>{
+ const i=e.target;if(i.type!=="file"||!i.files[0])return;const k=i.dataset.k;
+ if(!i.files[0].type.startsWith("image/")){$("wErr").textContent="Sube una imagen (JPG o PNG).";i.value="";return;}
+ try{const url=await S.comprimir(i.files[0]);W.f[k]=url;const t=$("t_"+k);t.style.backgroundImage=`url(${url})`;t.classList.add("on");$("wErr").textContent="";}
+ catch(_){$("wErr").textContent="No se pudo leer la imagen. Intenta con otra.";}
+});
+$("wNext").onclick=async()=>{
+ if(W.busy)return;if(W.step===4){$("wiz").classList.remove("open");return;}
+ const err=S.validarPaso(W.step,datosW(),W.f,{consent:$("wConsent").checked,pagado:$("wPagado").checked});
+ $("wErr").textContent=err;if(err)return;
+ if(W.step<3){W.step++;wShow();return;}
+ W.busy=true;$("wNext").textContent="Enviando…";
+ try{const d=datosW();
+  const res=await S.enviarSolicitud({habitacion:W.room.nombre,monto:S.monto(W.room),...d,docs:W.f,consentimiento:true,fecha:new Date().toISOString(),token:CONFIG.solicitud.token});
+  if(!res||!res.ok)throw new Error("fallo");W.step=4;wShow();}
+ catch(_){$("wErr").textContent="No se pudo enviar. Revisa tu conexión e inténtalo de nuevo, o escríbenos por WhatsApp.";$("wNext").textContent="Enviar solicitud";}
+ W.busy=false;
+};
+$("wWa").onclick=()=>S.avisoWhatsApp(W.room,datosW());
