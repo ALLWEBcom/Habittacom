@@ -97,6 +97,27 @@ input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-ra
  .hero{min-height:580px;padding:130px 0 80px}.hero h1{font-size:clamp(2.5rem,12vw,3.6rem)}
  .hero .row{flex-direction:column;align-items:flex-start;gap:24px;margin-top:28px}
  .intro{padding:56px 0 20px;gap:20px}
+
+ .wbox{max-width:520px}
+.wsteps{display:flex;gap:6px;margin-bottom:16px}
+.wsteps i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.wsteps i.on{background:var(--accent)}
+.wp{display:none}.wp.on{display:block}
+.up{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin-top:10px;background:var(--soft)}
+.up b{display:block;color:var(--text);font-size:.95rem}
+.up small{display:block;font-size:.8rem}
+.up input[type=file]{display:none}
+.thumb{width:60px;height:60px;border-radius:10px;background:var(--line) center/cover no-repeat;flex:none}
+.thumb.on{outline:2px solid var(--ok)}
+.up label.btn{margin:0 0 0 auto;padding:9px 16px;font-size:.85rem;cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;margin-top:14px}
+.chk input{width:auto;margin-top:4px;flex:none}
+.aviso{background:#fff1c9;color:#6b4e00;border-radius:12px;padding:10px 14px;font-size:.85rem;margin-top:10px}
+.pay{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.pay b{color:var(--text)}
+.total{display:flex;justify-content:space-between;font-weight:700;color:var(--text);font-size:1.2rem;margin-top:14px}
+.ok{text-align:center}.ok .tick{font-size:3rem;color:var(--ok);line-height:1;margin-top:10px}
+@media(max-width:480px){.up{flex-wrap:wrap}.up label.btn{margin-left:0}.r2{flex-direction:column;gap:0}}
  .car-head{flex-direction:column;align-items:flex-start}
  .item{flex-basis:72vw}.photo{height:340px}.item:nth-child(even) .photo{height:290px}
  .feat,.loc{padding:56px 0}.map{height:220px}
