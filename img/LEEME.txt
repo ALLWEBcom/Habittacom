@@ -1,0 +1,2 @@
+Logos de Habitta: logo.png, logo-blanco.png, icono*.png, palabra*.png, favicon.png.
+Fotos de habitaciones: guárdalas aquí (hab1.jpg, hab2.jpg...) y en js/data.js pon: foto: "img/hab1.jpg"
