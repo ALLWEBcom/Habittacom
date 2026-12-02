@@ -1,7 +1,7 @@
 /* ===== CAPA 1: DATOS ===== */
 const CONFIG={whatsapp:"573000000000",moneda:"COP",
  // Receptor de solicitudes (Google Apps Script, ver backend/). Si está vacío, los documentos NO se envían (modo prueba).
- solicitud:{endpoint:"",token:"cambia-esta-clave"},
+ solicitud:{endpoint:"https://script.google.com/macros/s/AKfycbxNtQXzIQvbq2b_-NPxNkpsOdrJl7jUJDTYGpZnjrSMsy8qtVSNgVsKU-nFKMCplAoG/exec",token:"habitta2026-xk9"},
  // Pagos: crea un "link de pago" en Wompi, ePayco o Mercado Pago y pégalo en enlace. reserva=0 usa el precio de la habitación.
  pago:{reserva:0,enlace:"",cuentas:["Nequi: 300 000 0000","Bancolombia ahorros: 000-000000-00 (a nombre de TU NOMBRE)"]},horas:["9:00 a. m.","10:00 a. m.","11:00 a. m.","2:00 p. m.","3:00 p. m.","4:00 p. m."]};
 // foto: pon la URL de tu foto real (o déjala vacía para usar el color)
