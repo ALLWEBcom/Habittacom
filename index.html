@@ -71,7 +71,46 @@
   <div class="err" id="fErr"></div>
   <div class="foot"><button class="btn out" id="mCancel">Cancelar</button><button class="btn" id="mSend">Enviar por WhatsApp</button></div>
 </div></div>
+<div class="modal" id="wiz"><div class="box wbox">
+  <div class="wsteps" id="wsteps"></div>
+  <h3 id="wTitle"></h3><div id="wSub"></div>
 
+  <div class="wp" data-s="1">
+    <label>Nombre completo</label><input id="wNombre" autocomplete="name">
+    <div class="r2"><div><label>Teléfono / WhatsApp</label><input id="wTel" inputmode="tel" autocomplete="tel"></div>
+    <div><label>Número de cédula</label><input id="wCedula" inputmode="numeric"></div></div>
+    <label>Correo electrónico</label><input id="wCorreo" type="email" autocomplete="email">
+    <label>Fecha en que quieres ingresar</label><input id="wIngreso" type="date">
+  </div>
+
+  <div class="wp" data-s="2">
+    <div class="aviso" id="demoAviso">Modo prueba: el receptor de documentos aún no está configurado, así que las fotos NO se enviarán.</div>
+    <div class="up"><span class="thumb" id="t_frente"></span><div><b>Cédula · frente</b><small>Foto nítida, sin reflejos</small></div><label class="btn out" for="fFrente">Subir</label><input type="file" id="fFrente" accept="image/*" data-k="frente"></div>
+    <div class="up"><span class="thumb" id="t_reverso"></span><div><b>Cédula · reverso</b><small>Se deben leer todos los datos</small></div><label class="btn out" for="fReverso">Subir</label><input type="file" id="fReverso" accept="image/*" data-k="reverso"></div>
+    <div class="up"><span class="thumb" id="t_selfie"></span><div><b>Foto de tu rostro</b><small>De frente, con buena luz</small></div><label class="btn out" for="fSelfie">Tomar foto</label><input type="file" id="fSelfie" accept="image/*" capture="user" data-k="selfie"></div>
+    <label class="chk"><input type="checkbox" id="wConsent"><span>Autorizo a Habitta a tratar mis datos personales, incluida la copia de mi cédula y mi foto facial, únicamente para verificar mi identidad y gestionar mi arriendo (Ley 1581 de 2012).</span></label>
+  </div>
+
+  <div class="wp" data-s="3">
+    <div class="total"><span>Valor a pagar</span><span id="pTotal"></span></div>
+    <div class="pay"><b>Pagar en línea</b><small style="display:block;margin:4px 0 10px">Tarjeta, PSE o Nequi en una página segura de pagos.</small>
+      <a class="btn" id="btnPagar" href="#" target="_blank" rel="noopener">Pagar ahora ↗</a>
+      <small id="noEnlace">El enlace de pago aún no está configurado.</small></div>
+    <div class="pay"><b>Transferencia</b><ul id="pCuentas" style="margin:8px 0 0;padding-left:18px"></ul></div>
+    <div class="up"><span class="thumb" id="t_comprobante"></span><div><b>Comprobante (opcional)</b><small>Foto o captura del pago</small></div><label class="btn out" for="fComp">Subir</label><input type="file" id="fComp" accept="image/*" data-k="comprobante"></div>
+    <label class="chk"><input type="checkbox" id="wPagado"><span>Ya realicé el pago de mi reserva.</span></label>
+  </div>
+
+  <div class="wp ok" data-s="4">
+    <div class="tick">✓</div>
+    <p>Recibimos tu solicitud. Verificaremos tus documentos y tu pago, y te confirmaremos por WhatsApp.</p>
+    <div class="aviso" id="demoOk">Modo prueba: nada fue enviado realmente.</div>
+    <button class="btn" id="wWa" style="margin-top:14px">Avisar por WhatsApp ↗</button>
+  </div>
+
+  <div class="err" id="wErr"></div>
+  <div class="foot"><button class="btn out" id="wBack">Cancelar</button><button class="btn" id="wNext">Continuar</button></div>
+</div></div>
 <script src="js/data.js"></script>
 <script src="js/services.js"></script>
 <script src="js/ui.js"></script>
