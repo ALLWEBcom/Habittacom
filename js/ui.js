@@ -75,3 +75,15 @@ $("wNext").onclick=async()=>{
  W.busy=false;
 };
 $("wWa").onclick=()=>S.avisoWhatsApp(W.room,datosW());
+
+/* Disponibilidad desde la hoja de Google */
+(async()=>{
+ if(!CONFIG.solicitud.endpoint)return;
+ try{
+  const r=await fetch(CONFIG.solicitud.endpoint,{cache:"no-store"});
+  const j=await r.json();
+  if(!j.ok)return;
+  j.habitaciones.forEach(h=>{const x=S.porId(h.id);if(x){x.disponible=h.disponible;if(h.precio)x.precio=h.precio;}});
+  cards();
+ }catch(_){}
+})();
