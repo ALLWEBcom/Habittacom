@@ -121,6 +121,22 @@
   <div class="err" id="wErr"></div>
   <div class="foot"><button class="btn out" id="wBack">Cancelar</button><button class="btn" id="wNext">Continuar</button></div>
 </div></div>
+  <div class="modal" id="adm"><div class="box">
+  <h3>Panel del administrador</h3>
+  <div id="admLogin">
+    <div style="margin-top:4px">Ingresa con tu usuario y contraseña.</div>
+    <label>Usuario</label><input id="aUser" autocomplete="username">
+    <label>Contraseña</label><input id="aPass" type="password" autocomplete="current-password">
+    <div class="err" id="aErr"></div>
+    <div class="foot"><button class="btn out" id="aCancel">Cancelar</button><button class="btn" id="aEnter">Ingresar</button></div>
+  </div>
+  <div id="admPanel" style="display:none">
+    <div style="margin:4px 0 14px">Toca el botón de cada habitación para cambiar su estado. La página se actualiza al instante.</div>
+    <div id="admList"></div>
+    <div class="err" id="aErr2"></div>
+    <div class="foot"><button class="btn out" id="aOut">Cerrar sesión</button><button class="btn" id="aClose">Listo</button></div>
+  </div>
+</div></div>
 
 <script src="js/data.js"></script>
 <script src="js/services.js"></script>
