@@ -120,3 +120,45 @@ $("wWa").onclick=()=>S.avisoWhatsApp(W.room,datosW());
  document.getElementById("introGo").onclick=()=>salir(true);
  document.getElementById("introMute").onclick=()=>salir(false);
 })();
+/* ===== Panel del administrador ===== */
+(()=>{
+ const A={sesion:null};
+ const post=async o=>{const r=await fetch(CONFIG.solicitud.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)});return r.json();};
+ const lista=()=>{$("admList").innerHTML=ROOMS.map(r=>`<div class="arow"><b>${r.nombre}</b><button class="sw ${r.disponible?"":"no"}" data-id="${r.id}">${r.disponible?"Disponible":"Ocupada"}</button></div>`).join("");};
+ const abrirAdm=()=>{
+  $("aErr").textContent="";$("aErr2").textContent="";$("aPass").value="";$("adm").classList.add("open");
+  if(A.sesion){$("admLogin").style.display="none";$("admPanel").style.display="block";lista();}
+  else{$("admLogin").style.display="block";$("admPanel").style.display="none";}
+ };
+ const cerrarAdm=()=>$("adm").classList.remove("open");
+ document.querySelector("footer .wrap").insertAdjacentHTML("beforeend",'<br><a class="adminlink" href="#admin" id="admLink">Administrador</a>');
+ $("admLink").onclick=e=>{e.preventDefault();abrirAdm();};
+ if(location.hash==="#admin")abrirAdm();
+ $("aCancel").onclick=$("aClose").onclick=cerrarAdm;
+ $("adm").addEventListener("click",e=>{if(e.target.id==="adm")cerrarAdm();});
+ $("aPass").addEventListener("keydown",e=>{if(e.key==="Enter")$("aEnter").click();});
+ $("aEnter").onclick=async()=>{
+  if(!CONFIG.solicitud.endpoint){$("aErr").textContent="El servidor aún no está configurado.";return;}
+  $("aErr").textContent="";$("aEnter").disabled=true;
+  try{
+   const j=await post({accion:"login",usuario:$("aUser").value,clave:$("aPass").value});
+   if(j.ok){A.sesion=j.sesion;abrirAdm();}
+   else $("aErr").textContent=j.error==="bloqueado"?"Demasiados intentos. Espera 10 minutos.":"Usuario o contraseña incorrectos.";
+  }catch(_){$("aErr").textContent="No se pudo conectar. Intenta de nuevo.";}
+  $("aEnter").disabled=false;
+ };
+ $("admList").onclick=async e=>{
+  const b=e.target.closest(".sw");if(!b)return;
+  const r=S.porId(+b.dataset.id),nuevo=r.disponible?"Ocupada":"Disponible";
+  b.disabled=true;$("aErr2").textContent="";
+  try{
+   const j=await post({accion:"estado",sesion:A.sesion,id:r.id,estado:nuevo});
+   if(!j.ok){
+    if(j.error==="sesion"){A.sesion=null;abrirAdm();$("aErr").textContent="Tu sesión venció. Ingresa de nuevo.";return;}
+    throw new Error("fallo");
+   }
+   r.disponible=nuevo==="Disponible";cards();lista();
+  }catch(_){$("aErr2").textContent="No se pudo guardar el cambio. Intenta de nuevo.";b.disabled=false;}
+ };
+ $("aOut").onclick=()=>{A.sesion=null;cerrarAdm();};
+})();
