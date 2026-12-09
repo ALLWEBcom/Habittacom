@@ -33,6 +33,12 @@
 <section class="hero">
   <svg class="sello" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="c" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><circle cx="75" cy="75" r="46" fill="none" stroke="#fff" stroke-width="1"/><text fill="#fff" font-size="11" letter-spacing="3"><textPath href="#c">CONSACA - NARIÑO · BARRIO LIBERTAD ·  </textPath></text></svg>
   <div class="sofa"></div>
+  <div class="bg-slideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('img/consaca2.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('img/consaca.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('img/consaca3.jpg');"></div>
+    <div class="bg-overlay"></div>
+  </div>
   <div class="wrap">
     <h1>Tu habitación, tu nuevo hogar</h1>
     <div class="row">
@@ -141,5 +147,21 @@
 <script src="js/data.js"></script>
 <script src="js/services.js"></script>
 <script src="js/ui.js"></script>
+  <script src="js/data.js"></script>
+<script src="js/services.js"></script>
+<script src="js/ui.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const slides = document.querySelectorAll(".bg-slideshow .bg-slide");
+  if (slides.length < 2) return;
+  let actual = 0;
+  setInterval(function () {
+    slides[actual].classList.remove("active");
+    actual = (actual + 1) % slides.length;
+    slides[actual].classList.add("active");
+  }, 6000);
+});
+</script>
+</body>
 </body>
 </html>
