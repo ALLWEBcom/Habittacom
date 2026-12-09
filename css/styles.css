@@ -144,6 +144,50 @@ body.intro-on{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.intro-logo,.intro-glow{animation:none;opacity:1;transform:none}.intro-line{animation:none;width:200px}.intro-actions{animation:none;opacity:1}}
 .adminlink{display:inline-block;margin-top:14px;font-size:.78rem;color:#9fc7c1;opacity:.7;text-decoration:none}
 .adminlink:hover{opacity:1}
+/* Fondo rotativo lento en Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .bg-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero .bg-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 2s ease-in-out, transform 8s ease-out;
+}
+
+.hero .bg-slide.active {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.hero .bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 24, 21, 0.55),
+    rgba(12, 24, 21, 0.42)
+  );
+}
+
+.hero .sello,
+.hero .sofa,
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+}
 .arow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .arow b{color:var(--text)}
 .sw{border:0;cursor:pointer;border-radius:99px;padding:9px 18px;font:500 .9rem "DM Sans","Segoe UI",sans-serif;color:#fff;background:var(--ok);min-width:120px}
