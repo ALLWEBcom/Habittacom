@@ -124,3 +124,21 @@ input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-ra
 .total{display:flex;justify-content:space-between;font-weight:700;color:var(--text);font-size:1.2rem;margin-top:14px}
 .ok{text-align:center}.ok .tick{font-size:3rem;color:var(--ok);line-height:1;margin-top:10px}
 @media(max-width:480px){.up{flex-wrap:wrap}.up label.btn{margin-left:0}.r2{flex-direction:column;gap:0}}
+
+
+body.intro-on{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 40%,#146863 0%,#0c4f4c 45%,#06322f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;transition:opacity .9s ease,visibility .9s}
+#intro.out{opacity:0;visibility:hidden}
+.intro-glow{position:absolute;width:520px;height:520px;max-width:90vw;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(127,209,189,.22),transparent 65%);animation:iGlow 5s ease-in-out infinite}
+@keyframes iGlow{50%{transform:scale(1.2);opacity:.6}}
+.intro-logo{position:relative;width:min(440px,78vw);height:auto;opacity:0;transform:translateY(18px) scale(.94);animation:iLogo 1.6s cubic-bezier(.2,.7,.2,1) .3s forwards,iFloat 6s ease-in-out 2s infinite}
+@keyframes iLogo{to{opacity:1;transform:none}}
+@keyframes iFloat{50%{transform:translateY(-8px)}}
+.intro-line{position:relative;width:0;height:2px;background:linear-gradient(90deg,transparent,#7fd1bd,transparent);animation:iLine 1.4s ease 1.2s forwards}
+@keyframes iLine{to{width:min(320px,60vw)}}
+.intro-actions{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;animation:iIn .8s ease 2.2s forwards}
+@keyframes iIn{to{opacity:1}}
+.intro-go{border:0;cursor:pointer;background:#fff;color:#0c4f4c;padding:14px 48px;border-radius:99px;font:500 1.05rem "DM Sans","Segoe UI",sans-serif;letter-spacing:.04em}
+.intro-go:hover{background:#e7f4f1}
+.intro-mute{background:none;border:0;color:#bfe3dc;cursor:pointer;font:.9rem "DM Sans","Segoe UI",sans-serif;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.intro-logo,.intro-glow{animation:none;opacity:1;transform:none}.intro-line{animation:none;width:200px}.intro-actions{animation:none;opacity:1}}
