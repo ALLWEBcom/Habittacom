@@ -155,10 +155,10 @@ $("wWa").onclick=()=>S.avisoWhatsApp(W.room,datosW());
    const j=await post({accion:"estado",sesion:A.sesion,id:r.id,estado:nuevo});
    if(!j.ok){
     if(j.error==="sesion"){A.sesion=null;abrirAdm();$("aErr").textContent="Tu sesión venció. Ingresa de nuevo.";return;}
-    throw new Error("fallo");
+    throw new Error(j.error||"fallo");
    }
    r.disponible=nuevo==="Disponible";cards();lista();
-  }catch(_){$("aErr2").textContent="No se pudo guardar el cambio. Intenta de nuevo.";b.disabled=false;}
+  }catch(err){$("aErr2").textContent="No se pudo guardar el cambio ("+err.message+").";b.disabled=false;}
  };
  $("aOut").onclick=()=>{A.sesion=null;cerrarAdm();};
 })();
