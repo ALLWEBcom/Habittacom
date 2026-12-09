@@ -182,12 +182,9 @@ body.intro-on{overflow:hidden}
   );
 }
 
-.hero .sello,
-.hero .sofa,
-.hero .wrap {
-  position: relative;
-  z-index: 1;
-}
+.hero .sello{z-index:1}
+.hero .sofa{display:none}
+.hero .wrap{position:relative;z-index:1}
 .arow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .arow b{color:var(--text)}
 .sw{border:0;cursor:pointer;border-radius:99px;padding:9px 18px;font:500 .9rem "DM Sans","Segoe UI",sans-serif;color:#fff;background:var(--ok);min-width:120px}
