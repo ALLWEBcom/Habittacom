@@ -142,3 +142,10 @@ body.intro-on{overflow:hidden}
 .intro-go:hover{background:#e7f4f1}
 .intro-mute{background:none;border:0;color:#bfe3dc;cursor:pointer;font:.9rem "DM Sans","Segoe UI",sans-serif;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.intro-logo,.intro-glow{animation:none;opacity:1;transform:none}.intro-line{animation:none;width:200px}.intro-actions{animation:none;opacity:1}}
+.adminlink{display:inline-block;margin-top:14px;font-size:.78rem;color:#9fc7c1;opacity:.7;text-decoration:none}
+.adminlink:hover{opacity:1}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.arow b{color:var(--text)}
+.sw{border:0;cursor:pointer;border-radius:99px;padding:9px 18px;font:500 .9rem "DM Sans","Segoe UI",sans-serif;color:#fff;background:var(--ok);min-width:120px}
+.sw.no{background:var(--bad)}
+.sw[disabled]{opacity:.5;cursor:wait}
